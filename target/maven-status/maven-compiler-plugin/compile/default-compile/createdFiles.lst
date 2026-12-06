@@ -1,2 +1,7 @@
+com\icemelid\moviebooking\domain\model\Seat.class
 com\icemelid\moviebooking\domain\Movie.class
+com\icemelid\moviebooking\domain\model\ReservationStatus.class
+com\icemelid\moviebooking\domain\model\Movie.class
+com\icemelid\moviebooking\domain\model\Room.class
+com\icemelid\moviebooking\domain\model\SeatReservation.class
 com\icemelid\moviebooking\domain\Screening.class
