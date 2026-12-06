@@ -3,7 +3,7 @@ package com.icemelid.moviebooking.domain.model;
 
 import org.junit.jupiter.api.Test;
 
-import com.icemelid.moviebooking.domain.Movie;
+import com.icemelid.moviebooking.domain.model.Movie;
 import com.icemelid.moviebooking.domain.Screening;
 
 import java.time.LocalDateTime;
@@ -24,6 +24,7 @@ class ScreeningTest {
         );
 
         UUID screeningId = UUID.randomUUID();
+        UUID roomId = UUID.randomUUID();
 
         LocalDateTime startTime =
                 LocalDateTime.of(2026, 12, 10, 18, 30);
@@ -33,14 +34,28 @@ class ScreeningTest {
                 screeningId,
                 movie,
                 startTime,
-                "Room 1"
+                roomId
+        );
+
+        // Act UUID id, UUID roomId, String row, int number
+        Seat seat = new Seat(
+                screeningId,
+                roomId,
+                "3",
+                4
         );
 
         // Assert
         assertEquals(screeningId, screening.getId());
         assertEquals(movie, screening.getMovie());
         assertEquals(startTime, screening.getStartTime());
-        assertEquals("Room 1", screening.getRoom());
+
+        // assertEquals("Room 1", screening.getRoomId());
+
+        if (!screening.getRoomId().equals(seat.getRoomId())) {
+            throw new IllegalArgumentException(
+                    "Seat does not belong to the screening room");
+        }
     }
 
     @Test
@@ -51,7 +66,7 @@ class ScreeningTest {
                         UUID.randomUUID(),
                         null,
                         LocalDateTime.now(),
-                        "Room 1"
+                        UUID.randomUUID()
                 ));
     }
 
@@ -73,7 +88,7 @@ class ScreeningTest {
                         UUID.randomUUID(),
                         movie,
                         LocalDateTime.now(),
-                        "Room 1"
+                        UUID.randomUUID()
                 ));
     }
 
@@ -91,12 +106,12 @@ class ScreeningTest {
                         UUID.randomUUID(),
                         movie,
                         null,
-                        "Room 1"
+                        UUID.randomUUID()
                 ));
     }
 
     @Test
-    void shouldRejectBlankRoom() {
+    void shouldRejectNullRoomId() {
 
         Movie movie = new Movie(
                 UUID.randomUUID(),
@@ -104,12 +119,12 @@ class ScreeningTest {
                 169
         );
 
-        assertThrows(IllegalArgumentException.class,
+        assertThrows(NullPointerException.class,
                 () -> new Screening(
                         UUID.randomUUID(),
                         movie,
                         LocalDateTime.now(),
-                        "   "
+                        null
                 ));
     }
 
@@ -118,6 +133,7 @@ class ScreeningTest {
 
         // Arrange
         UUID screeningId = UUID.randomUUID();
+        UUID roomId = UUID.randomUUID();
 
         Movie movie = new Movie(
                 UUID.randomUUID(),
@@ -129,11 +145,11 @@ class ScreeningTest {
                 LocalDateTime.of(2026, 12, 10, 18, 30);
 
         Screening screening1 = new Screening(
-                screeningId, movie, startTime, "Room 1"
+                screeningId, movie, startTime, roomId
         );
 
         Screening screening2 = new Screening(
-                screeningId, movie, startTime.plusHours(2), "Room 2"
+                screeningId, movie, startTime.plusHours(2), roomId
         );
 
         // Assert

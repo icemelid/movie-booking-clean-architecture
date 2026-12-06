@@ -1,4 +1,5 @@
 com\icemelid\moviebooking\domain\model\ScreeningTest.class
+com\icemelid\moviebooking\application\usecase\CreateSeatReservationUseCaseTest.class
 com\icemelid\moviebooking\domain\model\SeatReservationTest.class
 com\icemelid\moviebooking\domain\model\RoomTest.class
 com\icemelid\moviebooking\domain\model\SeatTest.class

@@ -5,33 +5,37 @@ import java.time.LocalDateTime;
 import java.util.Objects;
 import java.util.UUID;
 
+import com.icemelid.moviebooking.domain.model.Movie;
+
 public class Screening {
 
     private final UUID id;
     private final Movie movie;
     private final LocalDateTime startTime;
-    private final String room;
+    private final UUID roomId;
 
     public Screening(
             UUID id,
-            Movie movie,
+            Movie movie2,
             LocalDateTime startTime,
-            String room) {
+            UUID roomId) {
 
-        this.id = Objects.requireNonNull(id, "Screening ID cannot be null");
-        this.movie = Objects.requireNonNull(movie, "Movie cannot be null");
-        this.startTime = Objects.requireNonNull(startTime, "Start time cannot be null");
+        this.id = Objects.requireNonNull(
+                id, "Screening ID cannot be null");
 
-        if (!movie.isActive()) {
+        this.movie = Objects.requireNonNull(
+                movie2, "Movie cannot be null");
+
+        this.startTime = Objects.requireNonNull(
+                startTime, "Start time cannot be null");
+
+        this.roomId = Objects.requireNonNull(
+                roomId, "Room ID cannot be null");
+
+        if (!movie2.isActive()) {
             throw new IllegalArgumentException(
                     "Cannot schedule an inactive movie");
         }
-
-        if (room == null || room.isBlank()) {
-            throw new IllegalArgumentException("Room cannot be empty");
-        }
-
-        this.room = room;
     }
 
     public UUID getId() {
@@ -46,20 +50,14 @@ public class Screening {
         return startTime;
     }
 
-    public String getRoom() {
-        return room;
+    public UUID getRoomId() {
+        return roomId;
     }
 
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-
-        if (!(obj instanceof Screening other)) {
-            return false;
-        }
-
+        if (this == obj) return true;
+        if (!(obj instanceof Screening other)) return false;
         return id.equals(other.id);
     }
 

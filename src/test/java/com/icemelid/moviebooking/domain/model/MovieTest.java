@@ -2,7 +2,7 @@ package com.icemelid.moviebooking.domain.model;
 
 import org.junit.jupiter.api.Test;
 
-import com.icemelid.moviebooking.domain.Movie;
+import com.icemelid.moviebooking.domain.model.Movie;
 
 import java.util.UUID;
 
